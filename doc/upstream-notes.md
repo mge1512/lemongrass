@@ -1,8 +1,10 @@
 # Notes on the original files
 
 The work on this repository found two things in the original files of
-SQLite 3.54.1. This note records them with a test case for each, so that the
-repository owner can report them to the SQLite project.
+SQLite 3.54.1. Both are still in the files of SQLite 3.55.0, which the
+directory `upstream/` has now. The line numbers and the results below are
+those of 3.55.0. This note records the two things with a test case for each,
+so that the repository owner can report them to the SQLite project.
 
 The file `AGENTS.md` of the SQLite source tree says that the project "will
 accept agentic bug reports that include a reproducible test case". An AI
@@ -12,7 +14,7 @@ The test cases use only the files in `upstream/tool/`.
 
 ## 1. tplt_print() reads the byte before an empty string
 
-Place: `lemon.c`, function `tplt_print()`, line 3841:
+Place: `lemon.c`, function `tplt_print()`, line 3840:
 
     if( str[-1]!='\n' ){
 
@@ -32,9 +34,9 @@ Result:
 
     ERROR: AddressSanitizer: global-buffer-overflow
     READ of size 1
-        #0 in tplt_print lemon.c:3841
-        #1 in ReportTable lemon.c:4560
-        #2 in main lemon.c:1885
+        #0 in tplt_print lemon.c:3840
+        #1 in ReportTable lemon.c:4559
+        #2 in main lemon.c:1884
 
 The effect without the sanitizer: the parser file depends on the compiler
 that built `lemon`. For the grammar above, `g.c` has 1167 lines when `lemon`

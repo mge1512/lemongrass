@@ -30,7 +30,7 @@ uses it yet.
 What works:
 
 - With the C template, the changed generator writes the same files as the
-  original generator of SQLite 3.54.1, byte for byte.
+  original generator of SQLite 3.55.0, byte for byte.
 - `tool/lempar.go` and `tool/lempar.rs` are translations of `lempar.c`. For
   three grammars the Go and Rust parsers give the same results as the C
   parser. They also take the same steps: the trace messages are the same.
